@@ -1,0 +1,573 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavan Kalyan | Cinematic Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --blue:#145dff;
+  --electric:#66a0ff;
+  --dark:#030817;
+  --white:#f4f7ff;
+  --muted:#a5b5d3;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:'Space Grotesk',sans-serif;background:var(--dark);color:var(--white)}
+
+.trailer{
+ position:relative;width:100%;height:100vh;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 40%,#123d8d 0%,transparent 45%),
+ linear-gradient(130deg,#020611,#081735 55%,#030817);
+}
+
+.grid-bg{
+ position:absolute;inset:0;opacity:.17;
+ background-image:linear-gradient(#3679ff33 1px,transparent 1px),
+ linear-gradient(90deg,#3679ff33 1px,transparent 1px);
+ background-size:55px 55px;
+ transform:perspective(600px) rotateX(58deg) scale(1.8);
+ transform-origin:bottom;
+ mask-image:linear-gradient(transparent,#000);
+}
+
+.grain{
+ position:absolute;inset:0;opacity:.10;pointer-events:none;z-index:8;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.scene{
+ position:absolute;inset:0;padding:8vh 9vw;
+ display:flex;align-items:center;justify-content:space-between;
+ opacity:0;visibility:hidden;transform:scale(1.035);
+ transition:opacity .8s ease,transform 1.2s ease,visibility .8s;
+}
+.scene.active{opacity:1;visibility:visible;transform:scale(1)}
+.scene-content{position:relative;z-index:4;max-width:690px}
+
+.eyebrow{
+ font:12px 'DM Mono',monospace;letter-spacing:4px;
+ text-transform:uppercase;color:#80b2ff;margin-bottom:22px;
+}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(60px,9vw,130px);line-height:.86;letter-spacing:-7px;margin-bottom:26px}
+h2{font-size:clamp(42px,6vw,82px);line-height:.96;letter-spacing:-4px;margin-bottom:22px}
+p{color:var(--muted);font-size:clamp(14px,1.4vw,18px);line-height:1.7}
+.blue{color:#5797ff}
+.outline{-webkit-text-stroke:1px #8ab4ff;color:transparent}
+
+.tag{
+ display:inline-block;border:1px solid #477fff77;padding:9px 14px;
+ color:#c5d9ff;font:11px 'DM Mono',monospace;
+ letter-spacing:2px;margin:5px;background:#1554ba18;
+}
+.number{
+ position:absolute;right:9vw;top:7vh;
+ color:#ffffff55;font:11px 'DM Mono',monospace;letter-spacing:3px;
+}
+
+/* Portrait shared setup */
+.scene-portrait{
+ position:absolute;z-index:2;
+ width:min(39vw,460px);height:78vh;
+ right:7%;bottom:0;
+ object-fit:contain;object-position:center bottom;
+ pointer-events:none;
+}
+
+/* Scene 1: cinematic reveal */
+.scene.active .portrait-intro{animation:introReveal 7s ease both}
+@keyframes introReveal{
+ 0%{opacity:0;transform:translateX(100px) scale(.72);filter:blur(18px)}
+ 65%{opacity:1;filter:blur(0)}
+ 100%{opacity:1;transform:translateX(0) scale(1);filter:drop-shadow(0 0 40px #176bff)}
+}
+
+/* Scene 2: editorial */
+.scene.active .portrait-editorial{
+ animation:editorial 7s ease-in-out infinite alternate;
+ filter:grayscale(.25) contrast(1.2) drop-shadow(15px 15px 0 #145dff);
+}
+@keyframes editorial{
+ from{transform:translateX(35px) scale(1.02)}
+ to{transform:translateX(-10px) scale(1.09)}
+}
+
+/* Scene 3: technology */
+.scene.active .portrait-tech{
+ animation:techFloat 4s ease-in-out infinite alternate;
+ filter:saturate(1.5) drop-shadow(0 0 45px #267cff);
+}
+@keyframes techFloat{
+ from{transform:translateY(15px) rotateY(-8deg)}
+ to{transform:translateY(-20px) rotateY(8deg)}
+}
+
+/* Scene 4: hologram */
+.scene.active .portrait-hologram{
+ animation:hologram 3s ease-in-out infinite alternate;
+ filter:sepia(1) hue-rotate(175deg) saturate(3) drop-shadow(0 0 30px #36aaff);
+ mix-blend-mode:screen;
+}
+@keyframes hologram{
+ from{opacity:.65;transform:scale(.96)}
+ to{opacity:1;transform:scale(1.04)}
+}
+
+/* Scene 5: glass */
+.scene.active .portrait-glass{
+ animation:glassMove 6s ease-in-out infinite alternate;
+ filter:contrast(1.15) brightness(1.1) drop-shadow(0 0 40px #4b8cff);
+}
+@keyframes glassMove{
+ from{transform:translateX(25px) scale(.95)}
+ to{transform:translateX(-15px) scale(1.05)}
+}
+
+/* Scene 6: education */
+.scene.active .portrait-education{
+ animation:educationReveal 6s ease both;
+ filter:grayscale(.65) contrast(1.2) drop-shadow(0 0 25px #528fff);
+}
+@keyframes educationReveal{
+ from{opacity:0;transform:translateY(100px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* Scene 7: certification */
+.scene.active .portrait-certificate{
+ animation:certificateReveal 5s ease-in-out infinite alternate;
+ filter:sepia(.2) saturate(1.4) drop-shadow(0 0 45px #ffd783);
+}
+@keyframes certificateReveal{
+ from{transform:scale(.9) rotate(-2deg)}
+ to{transform:scale(1.04) rotate(2deg)}
+}
+
+/* Scene 8: finale */
+.scene.active .portrait-finale{
+ animation:finaleReveal 9s ease both;
+ filter:contrast(1.2) saturate(1.15) drop-shadow(0 0 60px #176bff);
+}
+@keyframes finaleReveal{
+ from{opacity:0;transform:scale(1.35)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* 3D visual elements */
+.visual{
+ position:relative;width:36vw;height:55vh;
+ display:grid;place-items:center;flex-shrink:0;
+ perspective:900px;
+}
+.orbit{
+ width:250px;height:250px;border:1px solid #4a8cff80;
+ border-radius:50%;position:absolute;
+ animation:spin 14s linear infinite;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;width:12px;height:12px;
+ border-radius:50%;background:#8cbaff;box-shadow:0 0 25px #3981ff;
+}
+.orbit:before{top:15px;left:40px}
+.orbit:after{bottom:20px;right:35px}
+.orbit.two{width:330px;height:180px;transform:rotateX(65deg);animation-duration:19s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.core{
+ width:150px;height:150px;border-radius:30px;
+ background:linear-gradient(135deg,#347dff,#071a49);
+ box-shadow:0 0 70px #145dff70,inset 0 0 30px #9ac3ff40;
+ transform:rotateX(12deg) rotateY(-20deg);
+ animation:float 4s ease-in-out infinite;
+ display:grid;place-items:center;font-size:48px;
+}
+@keyframes float{
+ 50%{transform:translateY(-18px) rotateX(20deg) rotateY(15deg)}
+}
+
+/* Skills */
+.skill-cloud{display:flex;flex-wrap:wrap;gap:12px;max-width:570px;margin-top:28px}
+.skill{
+ padding:13px 19px;border:1px solid #4384ff70;border-radius:4px;
+ background:linear-gradient(120deg,#1749a944,#07152d);
+ font-size:14px;box-shadow:0 8px 25px #0003;
+ animation:float 5s ease-in-out infinite;
+}
+.skill:nth-child(even){animation-delay:-2s}
+
+/* Project card */
+.project-card{
+ width:min(39vw,470px);padding:30px;
+ border:1px solid #4a8cff80;
+ background:linear-gradient(145deg,#123d87d9,#071226ee);
+ box-shadow:22px 22px 0 #145dff20;
+ transform:rotateY(-9deg) rotateX(4deg);
+}
+.project-card .index{font:12px 'DM Mono';color:#79aaff;letter-spacing:3px}
+.project-card h3{font-size:clamp(24px,3vw,40px);margin:18px 0}
+.project-card p{font-size:14px}
+.project-lines{height:5px;background:#173a70;margin:12px 0;overflow:hidden}
+.project-lines:after{content:"";display:block;width:75%;height:100%;background:#4a8cff}
+
+/* Education timeline */
+.timeline{border-left:2px solid #397aff;margin:30px 0 0 10px;padding-left:30px}
+.timeline-item{position:relative;margin:0 0 28px}
+.timeline-item:before{
+ content:"";position:absolute;left:-37px;top:5px;
+ width:11px;height:11px;border-radius:50%;
+ background:#76aaff;box-shadow:0 0 18px #3981ff;
+}
+.timeline-item strong{font-size:20px;display:block}
+.timeline-item small{color:#84a8e9;font:11px 'DM Mono';letter-spacing:2px}
+
+/* Certificate */
+.cert{
+ width:310px;padding:30px;border:1px solid #76aaff;
+ background:linear-gradient(140deg,#163e81,#07152d);
+ transform:rotate(5deg);box-shadow:0 25px 70px #0008;
+}
+.cert .seal{font-size:48px;color:#8cbaff}
+.cert h3{font-size:25px;margin:15px 0}
+
+/* Finale lettering */
+.final-mark{
+ font-size:clamp(70px,12vw,160px);font-weight:700;
+ letter-spacing:-10px;color:#ffffff0b;
+ position:absolute;right:5vw;bottom:5vh;
+}
+
+/* Particles */
+.particles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.particle{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#8dbbff;box-shadow:0 0 12px #438cff;
+ animation:particleRise linear infinite;
+}
+@keyframes particleRise{
+ from{transform:translateY(105vh);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateY(-15vh);opacity:0}
+}
+
+/* Player controls */
+.controls{
+ position:absolute;z-index:10;left:9vw;right:9vw;bottom:28px;
+ display:flex;align-items:center;gap:16px;
+}
+.progress{height:3px;background:#ffffff20;flex:1;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#5a98ff}
+.time{font:11px 'DM Mono';color:#b7c9ec;min-width:100px}
+.control-btn{
+ background:transparent;color:#d9e7ff;border:1px solid #548bff70;
+ padding:8px 13px;cursor:pointer;font:11px 'DM Mono';letter-spacing:1px;
+}
+.control-btn:hover{background:#145dff55}
+
+/* Mobile */
+@media(max-width:700px){
+ .scene{
+  padding:8vh 7vw;flex-direction:column;
+  justify-content:center;align-items:flex-start;gap:18px;
+ }
+ .scene-content{max-width:100%}
+ h1{font-size:65px;letter-spacing:-4px}
+ h2{font-size:45px;letter-spacing:-2px}
+ .scene-portrait{width:65vw;height:48vh;right:2%;opacity:.83}
+ .visual{
+  position:absolute;right:0;bottom:13vh;
+  width:45vw;height:35vh;opacity:.65;
+ }
+ .project-card{width:85%;padding:20px}
+ .cert{width:210px;padding:18px}
+ .controls{left:7vw;right:7vw;bottom:17px;gap:8px}
+ .time{min-width:75px;font-size:9px}
+ .control-btn{padding:7px;font-size:9px}
+ .number{right:7vw;top:4vh}
+}
+</style>
+</head>
+
+<body>
+<main class="trailer">
+ <div class="grid-bg"></div>
+ <div class="particles" id="particles"></div>
+ <div class="grain"></div>
+
+ <!-- SCENE 01: INTRO -->
+ <section class="scene active" data-duration="7">
+  <div class="scene-content">
+   <div class="eyebrow">THE DEVELOPER / THE JOURNEY</div>
+   <h1>PAVAN<br><span class="outline">KALYAN.</span></h1>
+   <p>Building ideas into meaningful digital experiences.</p>
+   <div class="tag">FULL STACK DEVELOPER</div>
+  </div>
+  <img class="scene-portrait portrait-intro" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">01 — INTRODUCTION</span>
+ </section>
+
+ <!-- SCENE 02: ABOUT -->
+ <section class="scene" data-duration="7">
+  <div class="scene-content">
+   <div class="eyebrow">02 / BEHIND THE CODE</div>
+   <h2>CURIOUS<br>BY NATURE.<br><span class="blue">BUILDER</span><br>BY CHOICE.</h2>
+   <p>I'm Y. Pavan Kalyan, an MCA student focused on full-stack development, Python and building practical web applications.</p>
+  </div>
+  <div class="visual">
+   <div class="orbit"></div><div class="orbit two"></div>
+   <div class="core">PK.</div>
+  </div>
+  <img class="scene-portrait portrait-editorial" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">02 — ABOUT ME</span>
+ </section>
+
+ <!-- SCENE 03: SKILLS -->
+ <section class="scene" data-duration="8">
+  <div class="scene-content">
+   <div class="eyebrow">03 / THE TOOLKIT</div>
+   <h2>BUILT WITH<br><span class="blue">TECHNOLOGY.</span></h2>
+   <p>Tools and technologies I work with.</p>
+   <div class="skill-cloud">
+    <span class="skill">Python</span><span class="skill">Django</span>
+    <span class="skill">JavaScript</span><span class="skill">React</span>
+    <span class="skill">HTML & CSS</span><span class="skill">SQL</span>
+    <span class="skill">MySQL</span><span class="skill">PostgreSQL</span>
+    <span class="skill">Git</span><span class="skill">Power BI</span>
+    <span class="skill">Excel</span>
+   </div>
+  </div>
+  <div class="visual">
+   <div class="orbit"></div><div class="orbit two"></div>
+   <div class="core">{ }</div>
+  </div>
+  <img class="scene-portrait portrait-tech" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">03 — SKILLS</span>
+ </section>
+
+ <!-- SCENE 04: ALUMNI CONNECT -->
+ <section class="scene" data-duration="9">
+  <div class="scene-content">
+   <div class="eyebrow">04 / FEATURED PROJECT</div>
+   <h2>CONNECTING<br><span class="blue">GENERATIONS.</span></h2>
+   <p>A Django-based alumni networking platform created for the Loyola Academy community.</p>
+   <div class="tag">DJANGO</div><div class="tag">PYTHON</div><div class="tag">POSTGRESQL</div>
+  </div>
+  <div class="project-card">
+   <div class="index">PROJECT / 001</div>
+   <h3>LOYOLA ACADEMY<br>ALUMNI CONNECT</h3>
+   <p>Alumni directory · Connections · Mentorship · Community posts · Events · Jobs</p>
+   <div class="project-lines"></div><div class="project-lines"></div><div class="project-lines"></div>
+   <div class="index">A COMMUNITY THAT STAYS CONNECTED.</div>
+  </div>
+  <img class="scene-portrait portrait-hologram" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">04 — ALUMNI CONNECT</span>
+ </section>
+
+ <!-- SCENE 05: OTHER PROJECTS -->
+ <section class="scene" data-duration="6">
+  <div class="scene-content">
+   <div class="eyebrow">05 / MORE IDEAS. MORE BUILDING.</div>
+   <h2>CREATING<br><span class="blue">WHAT'S NEXT.</span></h2>
+   <p>Exploring digital platforms that bring students, alumni and institutions closer.</p>
+   <div class="tag">COLLEGECONNECT</div>
+   <div class="tag">PERSONAL PORTFOLIO</div>
+  </div>
+  <div class="visual">
+   <div class="orbit"></div><div class="orbit two"></div>
+   <div class="core">✦</div>
+  </div>
+  <img class="scene-portrait portrait-glass" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">05 — PROJECTS</span>
+ </section>
+
+ <!-- SCENE 06: EDUCATION -->
+ <section class="scene" data-duration="7">
+  <div class="scene-content">
+   <div class="eyebrow">06 / THE FOUNDATION</div>
+   <h2>LEARNING.<br><span class="blue">EVOLVING.</span></h2>
+   <div class="timeline">
+    <div class="timeline-item">
+     <small>2025 — 2027 / EXPECTED JUNE 2027</small>
+     <strong>Master of Computer Applications</strong>
+     <p>Loyola Academy</p>
+    </div>
+    <div class="timeline-item">
+     <small>UNDERGRADUATE</small>
+     <strong>B.Sc. MPC</strong>
+     <p>AV College · CGPA 7.49</p>
+    </div>
+   </div>
+  </div>
+  <div class="visual"><div class="core">✧</div><div class="orbit"></div></div>
+  <img class="scene-portrait portrait-education" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">06 — EDUCATION</span>
+ </section>
+
+ <!-- SCENE 07: CERTIFICATIONS -->
+ <section class="scene" data-duration="7">
+  <div class="scene-content">
+   <div class="eyebrow">07 / CONTINUOUS LEARNING</div>
+   <h2>KNOWLEDGE<br>IN <span class="blue">ACTION.</span></h2>
+   <p>Professional learning and certifications through Infosys.</p>
+   <div class="skill-cloud">
+    <span class="skill">Python</span><span class="skill">SQL</span>
+    <span class="skill">Java</span><span class="skill">Artificial Intelligence</span>
+   </div>
+  </div>
+  <div class="visual">
+   <div class="cert">
+    <div class="seal">✧</div>
+    <div class="eyebrow">LEARNING MILESTONE</div>
+    <h3>SKILLS.<br>KNOWLEDGE.<br>GROWTH.</h3>
+    <p>Infosys Certifications</p>
+   </div>
+  </div>
+  <img class="scene-portrait portrait-certificate" src="images/pk_images.png" alt="Pavan Kalyan">
+  <span class="number">07 — CERTIFICATIONS</span>
+ </section>
+
+ <!-- SCENE 08: FINALE -->
+ <section class="scene" data-duration="9">
+  <div class="scene-content">
+   <div class="eyebrow">08 / THE NEXT CHAPTER</div>
+   <h2>LET'S BUILD<br><span class="blue">SOMETHING</span><br>GREAT.</h2>
+   <p>Y. Pavan Kalyan<br>Full Stack Developer</p>
+   <div class="tag">GITHUB</div>
+   <p>
+    <a href="https://github.com/pavankalyan02001-blip" target="_blank" rel="noopener" style="color:#8bb8ff;text-decoration:none">
+     github.com/pavankalyan02001-blip ↗
+    </a>
+   </p>
+  </div>
+  <img class="scene-portrait portrait-finale" src="images/pk_images.png" alt="Pavan Kalyan">
+  <div class="final-mark">PK</div>
+  <span class="number">END — THE JOURNEY CONTINUES</span>
+ </section>
+
+ <div class="controls">
+  <button class="control-btn" id="playBtn">PAUSE</button>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="time" id="timeDisplay">00:00 / 01:00</span>
+  <button class="control-btn" id="replayBtn">REPLAY ↺</button>
+ </div>
+</main>
+
+<script>
+(() => {
+ const scenes=[...document.querySelectorAll('.scene')];
+ const durations=scenes.map(scene=>Number(scene.dataset.duration));
+ const total=durations.reduce((sum,value)=>sum+value,0);
+
+ const progress=document.getElementById('progressFill');
+ const timeDisplay=document.getElementById('timeDisplay');
+ const playBtn=document.getElementById('playBtn');
+ const replayBtn=document.getElementById('replayBtn');
+
+ let elapsed=0;
+ let lastFrame=0;
+ let playing=true;
+ let activeScene=-1;
+ let animationId=0;
+
+ // Floating particles
+ const particleContainer=document.getElementById('particles');
+ for(let i=0;i<35;i++){
+  const particle=document.createElement('span');
+  particle.className='particle';
+  particle.style.left=`${Math.random()*100}%`;
+  particle.style.animationDuration=`${5+Math.random()*9}s`;
+  particle.style.animationDelay=`${-Math.random()*12}s`;
+  particle.style.opacity=`${.3+Math.random()*.7}`;
+  particleContainer.appendChild(particle);
+ }
+
+ function formatTime(seconds){
+  return `00:${String(Math.floor(seconds)).padStart(2,'0')}`;
+ }
+
+ function showScene(index){
+  if(index===activeScene)return;
+  activeScene=index;
+  scenes.forEach((scene,i)=>{
+   scene.classList.toggle('active',i===index);
+  });
+ }
+
+ function render(){
+  let cursor=0;
+  let index=0;
+
+  for(let i=0;i<durations.length;i++){
+   if(elapsed<cursor+durations[i]||i===durations.length-1){
+    index=i;
+    break;
+   }
+   cursor+=durations[i];
+  }
+
+  showScene(index);
+  progress.style.width=`${Math.min(100,elapsed/total*100)}%`;
+  timeDisplay.textContent=`${formatTime(elapsed)} / 01:00`;
+ }
+
+ function tick(timestamp){
+  if(!playing)return;
+  if(!lastFrame)lastFrame=timestamp;
+
+  const delta=Math.min((timestamp-lastFrame)/1000,.1);
+  lastFrame=timestamp;
+  elapsed=Math.min(total,elapsed+delta);
+  render();
+
+  if(elapsed>=total){
+   playing=false;
+   playBtn.textContent='REPLAY';
+   return;
+  }
+
+  animationId=requestAnimationFrame(tick);
+ }
+
+ function play(){
+  if(elapsed>=total)elapsed=0;
+  playing=true;
+  lastFrame=0;
+  playBtn.textContent='PAUSE';
+  cancelAnimationFrame(animationId);
+  animationId=requestAnimationFrame(tick);
+ }
+
+ playBtn.addEventListener('click',()=>{
+  if(playing){
+   playing=false;
+   cancelAnimationFrame(animationId);
+   playBtn.textContent='PLAY';
+  }else{
+   play();
+  }
+ });
+
+ replayBtn.addEventListener('click',()=>{
+  elapsed=0;
+  render();
+  play();
+ });
+
+ document.querySelectorAll('.scene-portrait').forEach(img=>{
+  img.addEventListener('error',()=>{
+   console.error('Portrait image not found:',img.src);
+  });
+ });
+
+ render();
+ play();
+})();
+</script>
+</body>
+</html>

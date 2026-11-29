@@ -1,0 +1,144 @@
+/* ============================================================
+   PAVAN KALYAN â€” COMPLETE DYNAMIC 3D ANIMATION
+   RED + BLACK Â· high-level typography Â· genuine WebGL 3D image
+   ============================================================ */
+:root{
+  --red:#ff1e2e; --red-bright:#ff3b4e; --red-deep:#8a000f; --red-glow:rgba(255,30,46,.55);
+  --black:#000; --ink:#08080a; --text:#fff; --muted:#f3e9ec; --dim:#b9a7ad;
+  --font-display:'Anton','Space Grotesk','Poppins','Segoe UI',system-ui,sans-serif;
+  --font-kinetic:'Space Grotesk','Anton','Poppins',system-ui,sans-serif;
+  --font-body:'Poppins','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --font-mono:'JetBrains Mono','Space Grotesk',ui-monospace,monospace;
+  --safe-l:clamp(20px,5vw,96px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden;background:#000}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:none;overscroll-behavior:none}
+img{display:block;max-width:100%}
+::selection{background:var(--red);color:#fff}
+
+/* ---------- fullscreen WebGL 3D environment ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:#000}
+
+/* ---------- cinematic stage ---------- */
+#stage{position:fixed;inset:0;z-index:2;overflow:hidden;perspective:1500px;perspective-origin:50% 50%}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;will-change:opacity,transform,filter;transform-style:preserve-3d;backface-visibility:hidden;overflow:visible}
+.scene-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,84px) var(--safe-l);padding-right:46vw;max-width:100%;transform-style:preserve-3d;perspective:1500px;perspective-origin:50% 50%}
+.scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.52) 40%,rgba(0,0,0,0) 64%)}
+
+/* kicker */
+.kicker{font-family:var(--font-kinetic);font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--red-bright);font-size:clamp(.66rem,1.3vw,.98rem);margin-bottom:.9em;text-shadow:0 0 18px var(--red-glow)}
+
+/* ============ kinetic typography ============ */
+.kinetic{font-family:var(--font-display);font-weight:400;line-height:1.02;letter-spacing:.004em;text-transform:uppercase;transform-style:preserve-3d;overflow:visible}
+.word{display:inline-block;white-space:nowrap;transform-style:preserve-3d;overflow:visible}
+.char{display:inline-block;transform-style:preserve-3d;backface-visibility:visible;overflow:visible;will-change:transform,opacity,filter;padding:.02em 0}
+.huge{font-family:var(--font-display);font-size:clamp(2.4rem,7vw,6.6rem);color:#fff;text-shadow:0 0 50px rgba(255,30,46,.4),0 14px 54px rgba(0,0,0,.92);letter-spacing:.01em}
+.big{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(1.5rem,4.6vw,4rem);color:#fff;text-shadow:0 0 36px rgba(255,30,46,.32),0 10px 40px rgba(0,0,0,.88)}
+.sub{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(1rem,2.6vw,2.1rem);letter-spacing:.16em;color:var(--muted);margin-top:.5em;text-shadow:0 0 24px rgba(255,30,46,.42)}
+.line{font-family:var(--font-kinetic);font-weight:500;font-size:clamp(1rem,2.3vw,1.85rem);letter-spacing:.07em;color:var(--muted);margin-top:.25em;text-shadow:0 0 22px rgba(255,30,46,.35)}
+.loc{color:var(--dim);font-size:clamp(.85rem,1.7vw,1.3rem)}
+.about{font-family:var(--font-body);font-weight:400;text-transform:none;letter-spacing:.004em;font-size:clamp(1rem,1.9vw,1.55rem);line-height:1.5;color:#f4eef0;max-width:34ch;margin-top:.6em;text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.proj{font-family:var(--font-display);font-size:clamp(1.5rem,4.6vw,4rem);color:#fff;max-width:14ch;text-shadow:0 0 42px rgba(255,30,46,.42),0 12px 46px rgba(0,0,0,.9)}
+.proj-sub{font-family:var(--font-kinetic);font-weight:600;font-size:clamp(.8rem,1.6vw,1.25rem);letter-spacing:.18em;color:var(--red-bright);margin-top:.5em;text-shadow:0 0 18px var(--red-glow)}
+.edu{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(1.2rem,3.3vw,2.9rem);margin-top:.18em;max-width:none;text-transform:uppercase}
+.edu .dates{color:var(--red-bright);font-size:.6em;letter-spacing:.04em;white-space:nowrap}
+
+/* scene 1 + 2 */
+.s1{padding-right:46vw}
+.s2{padding-right:46vw}
+.about-facts{display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,14px);margin-top:clamp(14px,2.4vh,26px)}
+.fact{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(.72rem,1.25vw,.98rem);letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:.55em 1em;border-radius:.5em;background:linear-gradient(160deg,rgba(40,4,9,.92),rgba(10,10,12,.92));border:1px solid rgba(255,30,46,.5);box-shadow:0 0 20px rgba(255,30,46,.25),0 10px 24px rgba(0,0,0,.55)}
+
+/* ============ SCENE 3 â€” SKILLS SYSTEMATIC GRID, REVEALED ONE BY ONE ============ */
+.s3{padding-right:44vw;justify-content:center}
+.skills-systematic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:clamp(16px,2.6vh,30px);width:100%;max-width:min(54vw,760px);transform-style:preserve-3d;perspective:1200px}
+.skill-card{position:relative;display:flex;flex-direction:column;gap:.18em;padding:.7em .8em;border-radius:.6em;transform-style:preserve-3d;will-change:transform,opacity,filter;background:linear-gradient(160deg,rgba(40,4,9,.94),rgba(9,9,11,.96));border:1px solid rgba(255,30,46,.45);box-shadow:0 0 20px rgba(255,30,46,.22),inset 0 0 18px rgba(255,30,46,.08),0 12px 30px rgba(0,0,0,.6);overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
+.skill-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(255,30,46,.10),transparent 55%);opacity:.5}
+.skill-card::after{content:"";position:absolute;left:.6em;right:.6em;bottom:.42em;height:2px;border-radius:2px;background:var(--red-bright);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.skill-card .sc-num{font-family:var(--font-mono);font-weight:700;font-size:clamp(.62rem,1vw,.82rem);color:var(--red-bright);letter-spacing:.08em;text-shadow:0 0 12px var(--red-glow)}
+.skill-card .sc-name{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(.86rem,1.4vw,1.18rem);letter-spacing:.03em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(255,30,46,.35);line-height:1.05}
+.skill-card.lit{border-color:rgba(255,30,46,.9);box-shadow:0 0 30px rgba(255,30,46,.5),inset 0 0 22px rgba(255,30,46,.16),0 14px 36px rgba(0,0,0,.7);transform:translateY(-3px) scale(1.02)}
+.skill-card.lit::after{transform:scaleX(1)}
+.skill-card.current{border-color:var(--red-bright);box-shadow:0 0 40px rgba(255,30,46,.75),inset 0 0 26px rgba(255,30,46,.22),0 16px 40px rgba(0,0,0,.75);transform:translateY(-4px) scale(1.05)}
+.skills-count{font-family:var(--font-mono);font-weight:700;font-size:clamp(.58rem,.95vw,.78rem);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:clamp(12px,2.2vh,22px);max-width:min(54vw,760px);line-height:1.5}
+
+/* ============ SCENE 4 projects ============ */
+.s4{justify-content:center}
+.proj-kicker{position:absolute;top:clamp(24px,5vh,64px);left:var(--safe-l)}
+.project{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,84px) var(--safe-l);padding-right:46vw;opacity:0;visibility:hidden;transform-style:preserve-3d}
+.project::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.42) 44%,rgba(0,0,0,0) 66%)}
+
+/* ============ SCENE 5 education ============ */
+.s5{justify-content:center;gap:clamp(16px,3.4vh,42px);padding-right:44vw}
+.edu-block,.cert-block{transform-style:preserve-3d}
+.chips{display:flex;flex-wrap:wrap;gap:clamp(8px,1.2vw,16px);list-style:none;margin-top:clamp(12px,2vh,22px)}
+.chip{font-family:var(--font-kinetic);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1.15rem);color:#fff;padding:.6em 1.15em;border-radius:.55em;background:linear-gradient(160deg,rgba(40,4,9,.92),rgba(10,10,12,.92));border:1px solid rgba(255,30,46,.55);box-shadow:0 0 24px rgba(255,30,46,.3),0 10px 26px rgba(0,0,0,.55);will-change:transform,opacity}
+
+/* ============ SCENE 6 final ============ */
+.s6{padding-right:44vw}
+.github{margin-top:clamp(14px,2.4vh,28px);font-family:var(--font-kinetic);font-weight:500;letter-spacing:.05em;font-size:clamp(.9rem,1.8vw,1.4rem);color:var(--muted);text-transform:none;text-shadow:0 0 18px rgba(255,30,46,.35)}
+.github .kicker{margin-right:.7em}
+
+/* ============ HUD + progress ============ */
+#chrome{position:fixed;inset:0;z-index:60;pointer-events:none}
+#progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:61}
+#progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--red-deep),var(--red-bright));box-shadow:0 0 14px var(--red-glow);will-change:width}
+.hud{position:absolute;font-family:var(--font-mono);font-weight:700;font-size:clamp(.58rem,1vw,.78rem);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-shadow:0 0 10px rgba(0,0,0,.9);padding:.5em .9em}
+.hud-red{color:var(--red-bright);text-shadow:0 0 12px var(--red-glow)}
+#hud-tl{top:10px;left:10px}
+#hud-tr{top:10px;right:12px}
+#hud-bl{bottom:10px;left:10px}
+#hud-br{bottom:10px;right:12px}
+
+/* ============ controls ============ */
+#controls{position:fixed;z-index:70;left:50%;bottom:clamp(16px,3vh,30px);transform:translateX(-50%);display:flex;gap:clamp(8px,1vw,14px);align-items:center}
+.ctl{font-family:var(--font-kinetic);font-weight:700;font-size:clamp(.62rem,1.05vw,.82rem);letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:.7em 1.1em;border-radius:.55em;border:1px solid rgba(255,30,46,.55);background:linear-gradient(160deg,rgba(46,5,11,.92),rgba(10,10,12,.95));box-shadow:0 0 20px rgba(255,30,46,.28),0 8px 22px rgba(0,0,0,.6);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s;backdrop-filter:blur(6px)}
+.ctl:hover{transform:translateY(-2px);border-color:var(--red-bright);box-shadow:0 0 28px rgba(255,30,46,.5)}
+.ctl:active{transform:translateY(0)}
+.ctl.recording{background:linear-gradient(160deg,rgba(120,0,12,.95),rgba(20,4,6,.95));border-color:var(--red-bright);animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{0%,100%{box-shadow:0 0 18px rgba(255,30,46,.5)}50%{box-shadow:0 0 34px rgba(255,30,46,.95)}}
+
+/* ============ CINEMATIC FX ============ */
+#fx{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+#streaks{position:absolute;inset:0;overflow:hidden;mix-blend-mode:screen;opacity:.6;z-index:1}
+#streaks i{position:absolute;height:2px;width:60vw;left:-60vw;top:var(--y,50%);background:linear-gradient(90deg,transparent,rgba(255,60,70,0) 10%,rgba(255,70,80,.85) 50%,transparent);filter:blur(1px);animation:streak var(--d,5s) linear infinite;animation-delay:var(--delay,0s);box-shadow:0 0 14px rgba(255,30,46,.6)}
+@keyframes streak{0%{transform:translateX(0) scaleX(.4);opacity:0}10%{opacity:1}100%{transform:translateX(220vw) scaleX(1.4);opacity:0}}
+#flare{position:absolute;z-index:1;top:-12%;right:8%;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,120,120,.5),rgba(255,30,46,.18) 35%,transparent 68%);filter:blur(10px);mix-blend-mode:screen;opacity:.5;animation:flarePulse 6s ease-in-out infinite}
+@keyframes flarePulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.6;transform:scale(1.12)}}
+#scanlines{position:absolute;inset:0;z-index:2;opacity:.05;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0 1px,transparent 1px 3px)}
+#grain{position:absolute;inset:-50%;z-index:3;opacity:.05;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grainShift .5s steps(3) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-3%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(2%,4%)}}
+#vignette{position:absolute;inset:0;z-index:4;background:radial-gradient(120% 100% at 50% 50%,transparent 52%,rgba(0,0,0,.45) 82%,rgba(0,0,0,.92) 100%)}
+#flash{position:absolute;inset:0;z-index:5;opacity:0;background:radial-gradient(120% 120% at 50% 50%,rgba(255,235,235,.95),rgba(255,30,46,.55) 45%,rgba(0,0,0,0) 75%);mix-blend-mode:screen}
+
+/* letterbox + blackout */
+.letterbox{position:fixed;left:0;right:0;height:4.2vh;background:#000;z-index:90;pointer-events:none}
+#letterbox-top{top:0}#letterbox-bottom{bottom:0}
+#blackout{position:fixed;inset:0;z-index:100;background:#000;opacity:1;pointer-events:none}
+
+/* render mode (deterministic video capture): hide chrome + kill CSS motion */
+body.render #chrome,body.render #controls{display:none}
+body.render *,body.render *::before,body.render *::after{animation:none!important;transition:none!important}
+
+/* reduced motion safety */
+@media (prefers-reduced-motion:reduce){
+  #grain,#scanlines{opacity:.02}
+  #streaks{display:none}
+  #flare{animation-duration:12s}
+}
+
+/* small screens */
+@media (max-width:760px){
+  .scene-inner,.project{padding-right:30vw}
+  .s1,.s2,.s3,.s5,.s6{padding-right:30vw}
+  .proj{max-width:15ch}
+  .skill-track{max-width:64vw}
+  #hud-bl,#hud-br{display:none}
+}
+
+/* guaranteed always-visible 3D image */
+#portrait-always{position:fixed;z-index:9;right:clamp(14px,3vw,60px);top:50%;width:min(42vw,480px);transform:translateY(-50%);pointer-events:none;transform-style:preserve-3d;perspective:1200px}
+#portrait-always img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(255,30,46,.6);box-shadow:0 0 40px rgba(255,30,46,.4),0 18px 50px rgba(0,0,0,.8);animation:portrait3d 8s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,30,46,.35))}
+@keyframes portrait3d{0%,100%{transform:rotateY(-8deg) rotateX(4deg) translateY(0) scale(1)}50%{transform:rotateY(8deg) rotateX(-4deg) translateY(-10px) scale(1.02)}}

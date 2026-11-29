@@ -1,0 +1,283 @@
+ 
+(() => {
+  "use strict";
+
+  // ==========================================
+  // 1. MOBILE NAVIGATION
+  // ==========================================
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+  }
+
+  // ==========================================
+  // 2. SMOOTH SCROLL
+  // ==========================================
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const href = link.getAttribute("href");
+
+      if (!href || href === "#") return;
+
+      const target = document.querySelector(href);
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+        closeMenu();
+      }
+    });
+  });
+
+  // ==========================================
+  // 3. CARD REVEAL ANIMATION
+  // ==========================================
+
+  const cards = document.querySelectorAll(
+    ".card, .skill-box span"
+  );
+
+  if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    cards.forEach(card => {
+      card.classList.add("reveal");
+      observer.observe(card);
+    });
+  } else {
+    cards.forEach(card => card.classList.add("visible"));
+  }
+
+  // ==========================================
+  // 4. CINEMATIC PARTICLES
+  // ==========================================
+
+  const particlesContainer = document.querySelector(".particles");
+
+  if (
+    particlesContainer &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const count = 35;
+
+    for (let i = 0; i < count; i++) {
+      const particle = document.createElement("span");
+
+      particle.className = "particle";
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.animationDuration = `${5 + Math.random() * 9}s`;
+      particle.style.animationDelay = `${-Math.random() * 12}s`;
+      particle.style.opacity = `${0.3 + Math.random() * 0.7}`;
+
+      particlesContainer.appendChild(particle);
+    }
+  }
+
+  // ==========================================
+  // 5. 60-SECOND CINEMATIC TRAILER
+  // ==========================================
+
+  const scenes = [...document.querySelectorAll(".scene")];
+
+  if (scenes.length) {
+    const durations = scenes.map(scene =>
+      Number(scene.dataset.duration) || 7
+    );
+
+    const totalDuration = durations.reduce(
+      (sum, duration) => sum + duration,
+      0
+    );
+
+    const progress = document.getElementById("progressFill");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let elapsed = 0;
+    let lastFrame = 0;
+    let playing = false;
+    let activeScene = -1;
+    let animationId = null;
+
+    function formatTime(seconds) {
+      return `00:${String(Math.floor(seconds)).padStart(2, "0")}`;
+    }
+
+    function showScene(index) {
+      if (index === activeScene) return;
+
+      activeScene = index;
+
+      scenes.forEach((scene, i) => {
+        scene.classList.toggle("active", i === index);
+      });
+    }
+
+    function render() {
+      let cursor = 0;
+      let sceneIndex = scenes.length - 1;
+
+      for (let i = 0; i < durations.length; i++) {
+        if (elapsed < cursor + durations[i]) {
+          sceneIndex = i;
+          break;
+        }
+
+        cursor += durations[i];
+      }
+
+      showScene(sceneIndex);
+
+      if (progress) {
+        progress.style.width =
+          `${Math.min(100, (elapsed / totalDuration) * 100)}%`;
+      }
+
+      if (timeDisplay) {
+        timeDisplay.textContent =
+          `${formatTime(elapsed)} / 01:00`;
+      }
+    }
+
+    function stopAnimation() {
+      playing = false;
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+
+    function tick(timestamp) {
+      if (!playing) return;
+
+      if (!lastFrame) lastFrame = timestamp;
+
+      const delta = Math.min(
+        (timestamp - lastFrame) / 1000,
+        0.1
+      );
+
+      lastFrame = timestamp;
+      elapsed = Math.min(totalDuration, elapsed + delta);
+
+      render();
+
+      if (elapsed >= totalDuration) {
+        stopAnimation();
+
+        if (playBtn) playBtn.textContent = "REPLAY";
+
+        return;
+      }
+
+      animationId = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (elapsed >= totalDuration) {
+        elapsed = 0;
+      }
+
+      playing = true;
+      lastFrame = 0;
+
+      if (playBtn) playBtn.textContent = "PAUSE";
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
+
+      animationId = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      stopAnimation();
+
+      if (playBtn) playBtn.textContent = "PLAY";
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (playing) {
+          pause();
+        } else {
+          play();
+        }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        elapsed = 0;
+        render();
+        play();
+      });
+    }
+
+    // Start the trailer
+    render();
+    play();
+  }
+
+  // ==========================================
+  // 6. IMAGE ERROR CHECK
+  // ==========================================
+
+  document.querySelectorAll(".scene-portrait").forEach(image => {
+    image.addEventListener("error", () => {
+      console.error("Portrait image not found:", image.src);
+    });
+  });
+
+  console.log("Pavan Kalyan Cinematic Portfolio Loaded");
+})();
