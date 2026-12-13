@@ -1,14 +1,12 @@
 {
   "name": "pavan-kalyan-3d-portfolio",
-  "version": "2.0.0",
-  "description": "Complete dynamic 3D animated portfolio — red + black, high-level typography, real WebGL 3D image animation, one-by-one skills, full details, renderable video.",
+  "version": "3.0.0",
+  "description": "Pavan Kalyan — premium cinematic Full Stack Developer portfolio. Warm ink & ivory editorial design, Three.js hero particles, GSAP ScrollTrigger storytelling, interactive case studies and the 37-second cinematic film.",
   "private": true,
   "type": "module",
   "scripts": {
     "serve": "node tools/serve.mjs",
-    "render:video": "node tools/render-video.mjs",
-    "start": "node tools/serve.mjs",
-    "render:video:fast": "node tools/render-video-fast.mjs"
+    "start": "node tools/serve.mjs"
   },
   "devDependencies": {
     "playwright": "^1.48.0"

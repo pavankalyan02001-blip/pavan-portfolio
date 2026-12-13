@@ -1,6 +1,5 @@
 ﻿node_modules/
 _original/
-vendor/
-tools/
+vendor/pk-image-data.js
 .env
 .DS_Store

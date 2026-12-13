@@ -1,0 +1,10 @@
+# Render Blueprint — static site (no build step; the repo root is served as-is).
+# Files needed at runtime (index.html, style.css, script.js, vendor/, images/, media/)
+# are tracked in git, so Render can publish the push directly.
+services:
+  - type: web
+    name: pavan-kalyan-portfolio
+    env: static
+    branch: main
+    buildCommand: "true"
+    staticPublishPath: .
