@@ -65,7 +65,7 @@ def img_mat(name, path, emission_strength=0.55):
     nt.links.new(tex.outputs["Color"], bsdf.inputs[ekey])
     bsdf.inputs["Emission Strength"].default_value = emission_strength
     bsdf.inputs["Metallic"].default_value = 0.0
-    bsdf.inputs["Roughness"].default_value = 0.45
+    bsdf.inputs["Roughness"].default_value = 0.65
     return m
 
 def add_obj(obj, material=None, bevel=0.0):
@@ -292,7 +292,7 @@ def shot_s1(M):
             a = idx * 2.1 + (f - 1) / 180 * 1.2
             key_loc(b, f, (math.cos(a) * 2.9, 6, 3.1 + math.sin(a) * 2.9))
     # glowing runway strip on floor leading to the ring (beam cones removed: they render as opaque slabs in Eevee)
-    box("runway", (0, 1.5, 0.05), (0.45, 15.0, 0.05), M["gold_dim"])
+    box("runway", (0, 1.5, 0.05), (0.22, 15.0, 0.05), M["gold_dim"])
     dust = dust_field(90, ((-4, 4), (-3, 10), (0.3, 6.0)), 11, [M["dust_gold"], M["dust_ivory"]])
     key_loc(dust, 1, (0, 0, 0)); key_loc(dust, 180, (0.5, 0.8, 0.45))
     light_point("warm_key", (3.2, -1.5, 6.0), (1.0, 0.72, 0.38), 900)
@@ -385,22 +385,22 @@ def shot_s4(M):
     for i, x in enumerate(xs, start=1):
         sm = img_mat(f"screen{i}", os.path.join(SHOTS_DIR, f"project{i}.png"))
         # frame plate behind, screen in front (toward camera at -Y)
-        box(f"sframe{i}", (x, 6.35, 3.1), (6.9, 0.10, 3.35), M["gold_dim"], bevel=0.03)
+        box(f"sframe{i}", (x, 6.35, 3.1), (6.85, 0.10, 3.30), M["dark_metal"], bevel=0.03)
         scr = plane(f"screen{i}", (x, 6.28, 3.1), (6.6, 3.15), sm, rot=(math.radians(90), 0, 0))
-        # stand glow strip under screen
-        box(f"sglow{i}", (x, 6.1, 1.32), (4.5, 0.08, 0.07), M["gold"])
-        light_point(f"screen_light{i}", (x, 2.8, 3.4), (1.0, 0.80, 0.50), 380)
+        # thin gold under-glow attached to frame bottom
+        box(f"sglow{i}", (x, 6.15, 1.42), (6.85, 0.06, 0.06), M["gold_dim"])
+        light_point(f"screen_light{i}", (x, 1.8, 3.2), (1.0, 0.80, 0.50), 120)
     dust = dust_field(55, ((-10, 10), (-2, 7), (0.3, 5.5)), 9, [M["dust_gold"], M["dust_ivory"]])
     key_loc(dust, 1, (0, 0, 0)); key_loc(dust, 390, (0.4, 0.5, 0.3))
     camera_setup([
-        (1,   (-7.2, -4.5, 3.0), (-7.2, 6.3, 3.1)),
-        (115, (-7.2, -2.4, 3.15), (-7.2, 6.3, 3.1)),
-        (145, (-3.4, -3.4, 3.0), (-3.0, 6.3, 3.1)),
-        (185, (0, -3.2, 3.05), (0, 6.3, 3.1)),
-        (245, (0, -2.2, 3.15), (0, 6.3, 3.1)),
-        (275, (3.6, -3.4, 3.0), (3.4, 6.3, 3.1)),
-        (315, (7.2, -3.2, 3.05), (7.2, 6.3, 3.1)),
-        (390, (7.2, -2.2, 3.15), (7.2, 6.3, 3.1)),
+        (1,   (-7.2, -6.8, 2.7), (-7.2, 6.3, 2.3)),
+        (115, (-7.2, -4.7, 2.8), (-7.2, 6.3, 2.3)),
+        (145, (-3.4, -5.7, 2.7), (-3.0, 6.3, 2.3)),
+        (185, (0, -5.5, 2.75), (0, 6.3, 2.3)),
+        (245, (0, -4.5, 2.8), (0, 6.3, 2.3)),
+        (275, (3.6, -5.7, 2.7), (3.4, 6.3, 2.3)),
+        (315, (7.2, -5.5, 2.75), (7.2, 6.3, 2.3)),
+        (390, (7.2, -4.5, 2.8), (7.2, 6.3, 2.3)),
     ])
     return 390
 
@@ -510,6 +510,14 @@ def main():
     M = shared_mats()
     frames = SHOTS[shot](M)
     sc = setup_render(frames, resx, resy, samples)
+    if args.get("half") == "1":
+        # 15fps plates: time-remap 30fps animation (frame_map_old -> new), same duration, half the frames
+        sc.render.fps = 15
+        sc.render.frame_map_old = frames
+        sc.render.frame_map_new = max(1, frames // 2)
+        sc.frame_end = max(1, frames // 2)
+    if "endframe" in args:
+        sc.frame_end = int(args["endframe"])
     sc.render.filepath = os.path.join(outdir, "frame_")
     if "testframe" in args:
         f = int(args["testframe"])
