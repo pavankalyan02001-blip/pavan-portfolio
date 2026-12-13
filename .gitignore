@@ -3,3 +3,6 @@ _original/
 vendor/pk-image-data.js
 .env
 .DS_Store
+__pycache__/
+film-production/_master/
+film-production/preview.mp4
