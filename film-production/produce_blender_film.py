@@ -905,7 +905,9 @@ def render_frame(S, t, off_far, off_near, plate=None):
         py = H * 0.115 - var.height * 0.03 + ydrift + (1 - ease_out(clamp(local / 0.18))) * 26 * U
         fin = smooth(0, 0.16, ease_local); fout = 1 - smooth(0.88, 1.0, ease_local) if idx < 2 else 1 - smooth(0.9, 1.0, ease_local * 1.02)
         pf = clamp(min(fin, fout)) if idx < 2 else clamp(fin * (1 - smooth(0.92, 1.0, ease_local)))
-        paste_faded(frame, var, px, py, pf)
+        # Blender plate already shows the project screenshot on a 3D screen; only fall back to the PIL panel if no plate
+        if plate is None:
+            paste_faded(frame, var, px, py, pf)
         paste_faded(frame, S.creations_eyebrow, W * 0.075, H * 0.045, alpha_env(t, 28, 28.8, 40.4, 41))
         s0 = 28 + idx * per
         if idx < 2:
