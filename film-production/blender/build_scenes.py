@@ -126,7 +126,7 @@ def cyl(name, loc, radius, depth, material, rot=(0, 0, 0), parent=None, vertices
     return o
 
 def sphere(name, loc, radius, material, parent=None):
-    bpy.ops.mesh.primitive_ico_sphere_add(location=loc, radius=radius, subdivisions=1)
+    bpy.ops.mesh.primitive_ico_sphere_add(location=loc, radius=radius, subdivisions=2)
     o = bpy.context.active_object
     o.name = name
     if material:
@@ -176,7 +176,7 @@ def key_rot(obj, frame, rot):
 def camera_setup(keys):
     """keys: [(frame, cam_loc, target_loc), ...]"""
     cam_data = bpy.data.cameras.new("Cam")
-    cam_data.lens = 38
+    cam_data.lens = 30
     cam = bpy.data.objects.new("Camera", cam_data)
     bpy.context.collection.objects.link(cam)
     bpy.context.scene.camera = cam
@@ -219,7 +219,7 @@ def dust_field(count, bounds, seed, mats, parent_loc=(0, 0, 0)):
     (x0, x1), (y0, y1), (z0, z1) = bounds
     for i in range(count):
         loc = (rng.uniform(x0, x1), rng.uniform(y0, y1), rng.uniform(z0, z1))
-        r = rng.uniform(0.015, 0.055)
+        r = rng.uniform(0.008, 0.028)
         s = sphere(f"dust{i}", loc, r, mats[i % len(mats)], parent=grp)
     return grp
 
@@ -238,6 +238,8 @@ def setup_render(frames, resx, resy, samples):
     sc.render.film_transparent = False
     try:
         sc.eevee.taa_render_samples = samples
+        sc.eevee.use_raytracing = False
+        sc.eevee.use_shadows = False
     except Exception:
         pass
     try:
@@ -257,15 +259,15 @@ def setup_render(frames, resx, resy, samples):
 # ---------------------------------------------------------------- shared mats
 def shared_mats():
     return dict(
-        floor=mat("floor", (0.020, 0.020, 0.024), metallic=0.85, roughness=0.32),
-        dark_metal=mat("dark_metal", (0.030, 0.030, 0.036), metallic=0.9, roughness=0.42),
-        gold=mat("gold_emit", (0.05, 0.035, 0.012), metallic=0.2, roughness=0.4, emission=(1.0, 0.62, 0.22), estr=3.2),
+        floor=mat("floor", (0.020, 0.020, 0.024), metallic=0.35, roughness=0.38),
+        dark_metal=mat("dark_metal", (0.030, 0.030, 0.036), metallic=0.45, roughness=0.42),
+        gold=mat("gold_emit", (0.05, 0.035, 0.012), metallic=0.2, roughness=0.4, emission=(1.0, 0.62, 0.22), estr=1.9),
         gold_dim=mat("gold_dim", (0.05, 0.035, 0.012), metallic=0.2, roughness=0.5, emission=(1.0, 0.62, 0.22), estr=1.1),
-        ivory=mat("ivory_emit", (0.06, 0.055, 0.045), metallic=0.0, roughness=0.5, emission=(1.0, 0.93, 0.80), estr=1.6),
+        ivory=mat("ivory_emit", (0.06, 0.055, 0.045), metallic=0.0, roughness=0.5, emission=(1.0, 0.93, 0.80), estr=1.05),
         teal=mat("teal_emit", (0.01, 0.04, 0.045), metallic=0.0, roughness=0.5, emission=(0.35, 0.85, 0.75), estr=1.4),
         beam=mat("beam", (0.10, 0.07, 0.03), metallic=0.0, roughness=1.0, emission=(1.0, 0.72, 0.35), estr=0.55, alpha=0.16),
-        dust_gold=mat("dust_gold", (0.08, 0.05, 0.02), emission=(1.0, 0.68, 0.30), estr=2.0),
-        dust_ivory=mat("dust_ivory", (0.08, 0.07, 0.06), emission=(1.0, 0.95, 0.85), estr=1.2),
+        dust_gold=mat("dust_gold", (0.08, 0.05, 0.02), emission=(1.0, 0.68, 0.30), estr=1.35),
+        dust_ivory=mat("dust_ivory", (0.08, 0.07, 0.06), emission=(1.0, 0.95, 0.85), estr=0.85),
     )
 
 # ---------------------------------------------------------------- shots
@@ -278,8 +280,8 @@ def shot_s1(M):
             box(f"strip{side}_{i}", (side * 3.90, y, 3.2), (0.06, 0.10, 4.6), M["gold_dim"])
     # hero rings + orbiting beads
     ring_grp = empty("RingGrp", (0, 6, 3.1))
-    torus("ring1", (0, 6, 3.1), 2.9, 0.07, M["gold"], rot=(math.radians(90), 0, 0))
-    torus("ring2", (0, 7.2, 3.1), 4.0, 0.035, M["ivory"], rot=(math.radians(90), 0, 0))
+    torus("ring1", (0, 6, 3.1), 2.9, 0.028, M["gold"], rot=(math.radians(90), 0, 0))
+    torus("ring2", (0, 7.2, 3.1), 4.0, 0.018, M["ivory"], rot=(math.radians(90), 0, 0))
     for k in range(3):
         a = k * 2.1
         sphere(f"bead{k}", (math.cos(a) * 2.9, 6, 3.1 + math.sin(a) * 2.9), 0.13, M["ivory"])
@@ -289,15 +291,14 @@ def shot_s1(M):
         for f in (1, 90, 180):
             a = idx * 2.1 + (f - 1) / 180 * 1.2
             key_loc(b, f, (math.cos(a) * 2.9, 6, 3.1 + math.sin(a) * 2.9))
-    # beams
-    cone_beam("beamL", (-2.2, 3.5, 4.6), 1.5, 0.12, 8.0, M["beam"], rot=(math.radians(18), 0, math.radians(-14)))
-    cone_beam("beamR", (2.6, 4.5, 4.8), 1.8, 0.12, 8.5, M["beam"], rot=(math.radians(18), 0, math.radians(12)))
+    # glowing runway strip on floor leading to the ring (beam cones removed: they render as opaque slabs in Eevee)
+    box("runway", (0, 1.5, 0.05), (0.45, 15.0, 0.05), M["gold_dim"])
     dust = dust_field(90, ((-4, 4), (-3, 10), (0.3, 6.0)), 11, [M["dust_gold"], M["dust_ivory"]])
     key_loc(dust, 1, (0, 0, 0)); key_loc(dust, 180, (0.5, 0.8, 0.45))
     light_point("warm_key", (3.2, -1.5, 6.0), (1.0, 0.72, 0.38), 900)
     light_point("rim", (-3.5, 7.5, 4.5), (0.85, 0.88, 1.0), 500)
     light_spot("top_spot", (0, 1.5, 8.5), (1.0, 0.80, 0.50), 1400, 0.9, (0, 6, 2.5))
-    camera_setup([(1, (0, -6.5, 2.1), (0, 6, 3.1)), (180, (0.7, -1.2, 2.7), (0, 6, 3.2))])
+    camera_setup([(1, (0, -9.0, 2.3), (0, 6, 2.9)), (180, (0.6, -4.2, 2.9), (0, 6, 3.1))])
     return 180
 
 def shot_s2(M):
@@ -496,8 +497,12 @@ def main():
             args[argv[i][2:]] = argv[i + 1]; i += 2
         else:
             i += 1
+    if "root" in args:
+        globals()["SHOTS_DIR"] = os.path.join(args["root"], "film-production", "assets", "shots")
     shot = args.get("shot", "s1")
     outdir = args.get("outdir", os.path.join(HERE, "plates", shot))
+    if "root" in args and not os.path.isabs(outdir):
+        outdir = os.path.join(args["root"], outdir)
     resx = int(args.get("resx", 1920)); resy = int(args.get("resy", 1080))
     samples = int(args.get("samples", 32))
     os.makedirs(outdir, exist_ok=True)
