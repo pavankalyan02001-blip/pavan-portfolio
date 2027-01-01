@@ -1,8 +1,12 @@
 ﻿node_modules/
+dist/
 _original/
 vendor/pk-image-data.js
 .env
 .DS_Store
+debug.log
+*.backup
+*.before-*
 __pycache__/
 film-production/_master/
 film-production/preview.mp4
@@ -10,3 +14,11 @@ film-production/preview_ultra.mp4
 film-production/_score.wav
 film-production/_qc/
 film-production/blender/plates/
+*/_frames/
+*/_qc/
+*/_qc_wonder/
+*/audio.wav
+vaishnavi-reel/
+pavan-reel/
+pavan-film/
+pavan-hollywood/
